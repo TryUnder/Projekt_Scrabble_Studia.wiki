@@ -10,6 +10,8 @@ Główne funkcjonalności obejmują:
 5. Rozwinięty system punktacji.
 6. Leaderboard, czyli tablicę wyników, na której można zobaczyć swoje wyniki.
 
+# Instalacja aplikacji
+
 # Przewodnik po Literniku - krok po kroku
 
 Poniżej przedstawiona została instrukcja, która pomoże Ci rozpocząć grę, zapoznać się z jej funkcjonalnością oraz ją wykorzystać.
@@ -34,10 +36,95 @@ Zasady szczegółowe są dostępne i znajduje się tam cała potrzebna wiedza do
 
 ![image](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/f9809944-b827-43a0-bd71-fc2a97cc0dc9)
 
-## Panel użytkownika
+## Panel użytkownika oraz tworzenie rozgrywki
+
+Panel użytkownika to miejsce, w którym zestawione są indywidualne statystyki gracza. Dodatkowo, dostępny jest moduł do tworzenia rozgrywki. W panelu należy wybrać:
+* język, 
+* rodzaj planszy,
+* preferowany czas trwania rozgrywki. 
+
+Liternik jest grą dwuosobową, dlatego **konieczne** jest wybranie z listy dostępnych graczy osoby, z którą chce się rywalizować. Aby poprawnie wysłać zaproszenie do przeciwnika, należy zaznaczyć **wszystkie** opcje wymienione powyżej.
 
 ![image](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/e617f461-f73c-4752-8a5c-d46e5c336e5c)
 
+**Uwaga:**
+ > Przeciwny użytkownik otrzymuje powiadomienie o zaproszeniu do gry: może je zaakceptować bądź odrzucić. <br />
+ >  <p align="center">
+ >  <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/84906178-009c-460b-b109-ed517c6f0955">
+ >  </p>
+
+## Rozpoczęcie gry
+
+Rozpoczęcie gry następuje tylko w sytuacji, gdy zaproszony gracz wyrazi chęć do podjęcia wyzwania. Obaj gracze zostają przeniesieni na widok, gdzie znajduje się najważniejsza część aplikacji - plansza i funkcjonalności uatrakcyjniające rozgrywkę.
+
+![image](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/03a6e86f-b606-4322-9e09-f8a984473b99)
+
+## Omówienie oferowanych funkcjonalności oraz sposobu prowadzenia rozgrywki
+
+Poniżej znajduje się kompleksowe przedstawienie niezbędnych funkcjonalności, umożliwiających grę. Warto je poznać, aby uniknąć trudności związanych z nieznajomością działania aplikacji.
+
+### Plansza 
+
+W centralnej części widoku każdego z graczy znajduje się plansza, na której należy umieszczać litery tworzące wymyślone przez gracza słowo.
+![image](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/be3024d0-be4a-4c6f-a311-c68ad15e9294)
+
+### Dostępne litery oraz obsługa przycisków
+
+![image](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/6229ad60-5395-40f5-83f5-2db4e8d67883)
+
+
+### Wymiana liter - dokonczyc
+
+Wymiana liter umożliwia graczom zamianę liter, które nie są korzystne lub nie pozwalają na ułożenie żadnego słowa. Wymiana jest dostępna tylko w ramach tury dla danego użytkownika. Aby wymienić litery należy:
+
+* Wybrać opcję wymiany klikając w odpowiedni przycisk.
+<p align="center">
+  <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/30cf426b-7d65-4fdc-87f0-7cc6ef8c1456">
+</p>
+
+* Zaznaczyć litery przeznaczone do wymiany - zostaną oznaczone kolorem zielonym.
+<p align="center">
+  <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/b3b62503-236f-4adc-8338-c37e52e843af">
+</p>
+
+* Potwierdzić chęć wymiany.
+<p align="center">
+  <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/d34a47e5-489d-461b-896e-e4a2b8fd387e">
+</p>
+**Uwaga:**
+   >  Liczba wymian, niezależnie od czasu trwania rozgrywki, wynosi 3. Po wykorzystaniu dostępnych wymian opcja ta zostaje wyłączona.
+
+### Tablica wyników
+
+
+
+### Czas rozgrywki
+
+Czas trwania jest równoznaczny z tym wybranym podczas tworzenia zaproszenia do gry. 
+
+* Każdy z graczy ma swój indywidualny stoper odmierzający czas.
+
+* Upływ czasu związany jest z turą użytkownika:
+
+  >  Ikona płomyczka znajdująca się obok nazwy użytkownika informuje o aktualnej turze użytkownika. Jeżeli przybrała kolor czarny, to znaczy, że ten konkretny gracz musi wykonać ruch. <br />
+  >  <p align="center">
+  >  <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/3ee6ba35-1bdf-4ddb-a5eb-f63981c4f246">
+  >  </p>
+
+* Podczas tury danego użytkownika upływa czas. Warunkiem jego zatrzymania jest wykonanie ruchu: ułożenie słowa na planszy, wymiana liter lub pas. Po wykonaniu którejkolwiek z wyżej wymienionych czynności, tura przechodzi na drugiego użytkownika.
+
+* W przypadku upłynięcia czasu, użytkownikowi zostaje zablokowana możliwość tworzenia słów, wymiany liter i pasowania. Gracz ten musi zaczekać aż czas skończy się również jego przeciwnikowi.
+
+### Czat
+
+Obu graczom został udostępniony czat, który umożliwia swobodną komunikację między sobą podczas trwania rozgrywki. Treść wiadomości zapisuje się w wyznaczonym do tego panelu, a jej wysłanie realizowane jest poprzez kliknięcie przycisku _Wyślij_ lub naciśnięcia klawisza _Enter_ na klawiaturze. Wiadomość wysłana przez użytkownika wyświetlana jest kolorem białym i znajduje się po prawej stronie. Wiadomości napisane przez drugiego użytkownika zostały oznaczone kolorem różowym. 
+Pod treścią każdej z wiadomości znajdują się informacje dotyczące nadawcy - jego nazwy użytkownika, data oraz godzina wysłania wiadomości.
+
+<p align="center">
+  <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/e6bda30c-4db4-4318-af1c-197c4a8c3b19">
+</p>
+
+### Zakończenie gry - **DO UZUPELNIENIA**
 
 
 
