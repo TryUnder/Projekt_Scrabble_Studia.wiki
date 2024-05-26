@@ -63,17 +63,26 @@ Rozpoczęcie gry następuje tylko w sytuacji, gdy zaproszony gracz wyrazi chęć
 
 Poniżej znajduje się kompleksowe przedstawienie niezbędnych funkcjonalności, umożliwiających grę. Warto je poznać, aby uniknąć trudności związanych z nieznajomością działania aplikacji.
 
-### Plansza 
+### Plansza i tworzenie słów
 
-W centralnej części widoku każdego z graczy znajduje się plansza, na której należy umieszczać litery tworzące wymyślone przez gracza słowo.
-![image](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/be3024d0-be4a-4c6f-a311-c68ad15e9294)
+W centralnej części ekranu każdego gracza znajduje się plansza, na której układa się wymyślone słowa. Plansza jest współdzielona między użytkownikami. Litery należy przeciągnąć z pola znajdującego się pod planszą i umieścić na wybranym kafelku.
+
+* Aby zatwierdzić ułożone słowo, należy nacisnąć odpowiedni przycisk
+
+* Jeśli z jakiegokolwiek powodu nie chcesz wykonać ruchu, możesz skorzystać z opcji _pas_, oddając turę przeciwnikowi.
+
+<p align="center">
+  <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/be3024d0-be4a-4c6f-a311-c68ad15e9294">
+</p>
 
 ### Dostępne litery oraz obsługa przycisków
 
-![image](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/6229ad60-5395-40f5-83f5-2db4e8d67883)
+Gracze na początku otrzymują jedynie 7 liter, chociaż pula wszystkich liter jest dużo większa. Opcja wymiany liter jest niezbędna, ponieważ litery, które gracz otrzymał, mogą okazać się niewystarczające do ułożenia słów. Pod planszą znajduje się panel literowy.
+<p align="center">
+  <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/5f85df61-6e83-4eb4-854a-4eda2e3d1633">
+</p>
 
-
-### Wymiana liter - dokonczyc
+### Wymiana liter
 
 Wymiana liter umożliwia graczom zamianę liter, które nie są korzystne lub nie pozwalają na ułożenie żadnego słowa. Wymiana jest dostępna tylko w ramach tury dla danego użytkownika. Aby wymienić litery należy:
 
@@ -91,8 +100,12 @@ Wymiana liter umożliwia graczom zamianę liter, które nie są korzystne lub ni
 <p align="center">
   <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/d34a47e5-489d-461b-896e-e4a2b8fd387e">
 </p>
+
 **Uwaga:**
-   >  Liczba wymian, niezależnie od czasu trwania rozgrywki, wynosi 3. Po wykorzystaniu dostępnych wymian opcja ta zostaje wyłączona.
+ >  Liczba wymian, niezależnie od czasu trwania rozgrywki, wynosi 3. Po wykorzystaniu dostępnych wymian opcja ta zostaje wyłączona. <br />
+ >  <p align="center">
+ >  <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/35b7f6e3-84ff-429e-95c5-8d8cd2dac235">
+ >  </p>
 
 ### Tablica wyników
 
@@ -124,7 +137,23 @@ Pod treścią każdej z wiadomości znajdują się informacje dotyczące nadawcy
   <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/e6bda30c-4db4-4318-af1c-197c4a8c3b19">
 </p>
 
-### Zakończenie gry - **DO UZUPELNIENIA**
+### Zakończenie gry
+
+Wszystko co dobre, kiedyś się kończy. Rozgrywka w Literniku kończy się, gdy upłynie przeznaczony czas gry dla obu graczy. Wówczas oboje otrzymują komunikat informujący o zakończeniu rozgrywki.
+
+* Komunikat - Rozstrzygnięcie (Wygrana / Przegrana)
+
+<p align="center">
+
+  <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/9b3378b1-99a2-4a6d-b968-d64b0bc2431c">
+</p>
+
+* Komunikat - Remis
+
+<p align="center">
+
+  <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/a2bd146a-3021-49d3-b049-ae24d343c2b6">
+</p>
 
 
 
