@@ -84,6 +84,11 @@ Gracze na początku otrzymują jedynie 7 liter, chociaż pula wszystkich liter j
   <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/5f85df61-6e83-4eb4-854a-4eda2e3d1633">
 </p>
 
+ >  Zatwierdzenie ułożonego słowa następuje poprzez naciśnięcie przycisku zaznaczonego na ilustracji. <br />
+ >  <p align="center">
+ >  <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/0def0ced-da2e-4949-9412-d5ffd46e33d4">
+ >  </p>
+
 ### Wymiana liter
 
 Wymiana liter umożliwia graczom zamianę liter, które nie są korzystne lub nie pozwalają na ułożenie żadnego słowa. Wymiana jest dostępna tylko w ramach tury dla danego użytkownika. Aby wymienić litery należy:
@@ -112,6 +117,10 @@ Wymiana liter umożliwia graczom zamianę liter, które nie są korzystne lub ni
 ### Tablica wyników
 
 Każdy użytkownik ma podgląd swoich indywidualnych wyników punktowych podczas rozgrywki. Suma punktów za całą grę jest wyświetlana obok nazwy użytkownika, natomiast poniżej znajduje się zestawienie punktów (punkty cząstkowe) za poszczególne ruchy, czyli słowa ułożone w danej turze i przyznane za nie punkty. Kolorowe kafelki z premiami punktowymi są uwzględniane w tej punktacji. Każdy użytkownik ma również widoczny podgląd punktacji swojego przeciwnika, co umożliwia bieżące śledzenie jego postępów i różnicy punktowej. Aby odróżnić tablicę gracza od tablicy przeciwnika, zastosowano szare, pogrubione obramowanie, co zapobiega zamieszaniu i niejasnościom dotyczącym wyniku gry.
+
+<p align="center">
+  <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/36bdedb0-1c87-452c-bb13-5ceac8fe88dc">
+</p>
 
 ### Czas rozgrywki
 
@@ -156,6 +165,13 @@ Wszystko co dobre, kiedyś się kończy. Rozgrywka w Literniku kończy się, gdy
 
   <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/a2bd146a-3021-49d3-b049-ae24d343c2b6">
 </p>
+
+
+**Uwaga:**
+ > Indywidualne statystyki graczy są aktualizowane po każdej rozegranej grze, z uwzględnieniem liczby remisów, zwycięstw i porażek. <br />
+ >  <p align="center">
+ >  <img src="https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/5821f98e-7b37-4a4f-989a-b0ad0319fc3a">
+ >  </p>
 
 
 
