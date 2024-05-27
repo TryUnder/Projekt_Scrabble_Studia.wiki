@@ -30,11 +30,13 @@ Aby rozpocząć korzystanie z Liternika, musisz najpierw zarejestrować konto:
 
 ## Zasady szczegółowe gry
 
-Zasady szczegółowe są dostępne i znajduje się tam cała potrzebna wiedza dotycząca przebiegu, punktacji, tworzenia słów i weryfikacji.
+Szczegółowe zasady, obejmujące informacje na temat przebiegu gry, punktacji, tworzenia słów oraz weryfikacji, są dostępne i zawierają wszystkie niezbędne informacje.
 
  > Aby przejść do zasad gry, należy wybrać opcję _Wyświetl zasady szczegółowe_ w panelu logowania lub rejestracji. <br />
 
 ![image](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/158187565/f9809944-b827-43a0-bd71-fc2a97cc0dc9)
+
+ > Zasady szczegółowe są dostępne także tutaj: [Zasady gry](https://github.com/TryUnder/Projekt_Scrabble_Studia.wiki.git)
 
 ## Panel użytkownika oraz tworzenie rozgrywki
 
@@ -67,7 +69,7 @@ Poniżej znajduje się kompleksowe przedstawienie niezbędnych funkcjonalności,
 
 W centralnej części ekranu każdego gracza znajduje się plansza, na której układa się wymyślone słowa. Plansza jest współdzielona między użytkownikami. Litery należy przeciągnąć z pola znajdującego się pod planszą i umieścić na wybranym kafelku.
 
-* Aby zatwierdzić ułożone słowo, należy nacisnąć odpowiedni przycisk
+* Aby zatwierdzić ułożone słowo, należy nacisnąć odpowiedni przycisk 
 
 * Jeśli z jakiegokolwiek powodu nie chcesz wykonać ruchu, możesz skorzystać z opcji _pas_, oddając turę przeciwnikowi.
 
@@ -109,7 +111,7 @@ Wymiana liter umożliwia graczom zamianę liter, które nie są korzystne lub ni
 
 ### Tablica wyników
 
-
+Każdy użytkownik ma podgląd swoich indywidualnych wyników punktowych podczas rozgrywki. Suma punktów za całą grę jest wyświetlana obok nazwy użytkownika, natomiast poniżej znajduje się zestawienie punktów (punkty cząstkowe) za poszczególne ruchy, czyli słowa ułożone w danej turze i przyznane za nie punkty. Kolorowe kafelki z premiami punktowymi są uwzględniane w tej punktacji. Każdy użytkownik ma również widoczny podgląd punktacji swojego przeciwnika, co umożliwia bieżące śledzenie jego postępów i różnicy punktowej. Aby odróżnić tablicę gracza od tablicy przeciwnika, zastosowano szare, pogrubione obramowanie, co zapobiega zamieszaniu i niejasnościom dotyczącym wyniku gry.
 
 ### Czas rozgrywki
 
