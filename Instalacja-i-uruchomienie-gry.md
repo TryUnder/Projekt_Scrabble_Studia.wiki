@@ -19,17 +19,24 @@ Pomimo tego, że projekt Liternik zakłada możliwość uczestnictwa w grze w ra
 
 ![123](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/86545780/308ea838-8142-4f85-a35e-92a48c19f014)
 
-* root password:ProjektScrabble
+* root password:`ProjektScrabble`
 
 ![1234](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/86545780/d932c849-d807-4e6f-87ac-31604ed95522)
 
 ## Pobranie projektu oraz konfiguracja serwera bazodanowego
 
 * Pobieramy projekt [Scrabble_Studia](https://github.com/TryUnder/Projekt_Scrabble_Studia) z GitHub i go wypakowujemy.
-* Otwieramy konsolę Powershell i sprawdzamy, czy program mysql jest możliwy do wywołania. Jeżeli nie, to dodajemy katalog bin do zmiennych środowiskowych Windowsa w ramach lokalizacji wskazanej podczas procesu instalacji serwera MariaDB.
+* Otwieramy konsolę `Powershell` i sprawdzamy, czy program mysql jest możliwy do wywołania. Jeżeli nie, to dodajemy katalog bin do zmiennych środowiskowych Windowsa w ramach lokalizacji wskazanej podczas procesu instalacji serwera MariaDB.
 
 ![112](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/86545780/8a13182b-a91b-4af6-9444-f6b5396412be)
 
-* Uruchamiamy klienta HeidiSQL z parametrami podanymi podczas instalacji serwera MariaDB.
+* Tworzymy bazę danych `projekt_scrabble` poprzez klienta HeidiSQL, lub terminal Powershell.
+* Poprzez klienta HeidiSQL: uruchamiamy program HeidiSQL z parametrami podanymi podczas instalacji serwera MariaDB.
 
 ![123123](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/86545780/3a63e2e9-4bef-4fce-8b82-b17ca0857b39)
+
+* Wykonujemy zapytanie do bazy danych: `CREATE DATABASE projekt_scrabble`
+
+![123321](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/86545780/c3c482ad-1a87-4da6-a0e3-f8fb58aafff6)
+
+* Jeżeli udało nam się utworzyć pustą bazę danych
