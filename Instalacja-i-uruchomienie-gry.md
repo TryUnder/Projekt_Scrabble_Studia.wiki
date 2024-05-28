@@ -15,7 +15,13 @@ Pomimo tego, że projekt Liternik zakłada możliwość uczestnictwa w grze w ra
 
 ## Instalacja MariaDB Server
 * Pobieramy Serwer bazodanowy z linka powyżej.
+* Przechodzimy przez proces instalacji, uwzględniając dokładnie takie same parametry jak na zdjęciach poniżej.
 
 ![123](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/86545780/308ea838-8142-4f85-a35e-92a48c19f014)
 
-* Przechodzimy przez proces instalacji, uwzględniając dokładnie takie same parametry jak na zdjęciach powyżej.
+* root password:ProjektScrabble
+
+![1234](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/86545780/d932c849-d807-4e6f-87ac-31604ed95522)
+
+
+
