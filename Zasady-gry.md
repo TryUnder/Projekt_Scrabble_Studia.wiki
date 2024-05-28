@@ -60,8 +60,7 @@ i słownych. Pola literowe podwajają, lub potrajają wartości położonych na 
 
 </div>
 
-Masełko położone na którymkolwiek polu premiowym, zostaje wliczone
-w punktację, bo ma wartość zależną od wybranej litery. Gracz któremu uda się w jednym ruchu wykorzystać wszystkie siedem płytek, otrzymuje dodatkową premię w wysokości 50 punktów. <br /> Liczba punktów przydzielana za Masełko jest uzależniona od litery, którą użytkownik wybierze.
+Masełko położone na którymkolwiek polu premiowym, zostaje wliczone w punktację, bo ma wartość zależną od wybranej litery. Liczba punktów przydzielana za Masełko jest uzależniona od litery, którą użytkownik wybierze.
 
 # Zakończenie gry
 
