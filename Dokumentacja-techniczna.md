@@ -115,7 +115,7 @@ W przeciwnym wypadku, funkcja usuwa litery z planszy za pomocą `takeDownLetters
 
 ### BoardUtils.jsx
 
-Zajmuje się obsługą logiki gry planszowej, szczególnie związanej z zarządzaniem planszą, literami i mechaniką przeciągania oraz upuszczania kafelków. Całość tych funkcji pozwala na dynamiczne zarządzanie stanem gry planszowej, obsługując zarówno inicjalizację, jak i interakcje użytkownika w trakcie gry.
+Stanowi komponent wspomagający dla Boarda, w ramach którego zdefiniowane są statyczne dane i inicjalizatory obiektów dla Boarda.
 
 #### `getTileClass`
 
