@@ -66,4 +66,15 @@ Bezparametrowa funkcja weryfikująca, czy na planszy znajdują się litery, któ
 
 #### `modifyPreviousBoardElements`
 
+Funkcja pomocnicza używana w celu zapisywania poprzednich ruchów na planszy, co umożliwia późniejszy dostęp do nich. Parametrem wywołania są x i y reprezentujące współrzędne kafelka na planszy. Funkcja pobiera współrzędne upuszczonego kafelka i przechowuje go w zmiennej _droppedTile_. Dodaje sklonowany kafelek do listy poprzednich elementów planszy i aktualizuje stan _previousBoardElements_ za pomocą funkcji `setPreviousBoardElements`, ustawiając go na nową zaktualizowaną listę zawierającą dodany kafelek.
+
+#### `setPointerEvents`
+
+Ustawia punkty zdarzeń podczas przeciągania. Jako parametr przyjmuje event. Jeśli element docelowy zdarzenia przynależy do klasy _words-block_, ustawia go jako przeciągany - **dragged**.
+
+#### `renderBoardTiles`
+
+
+
+
 
