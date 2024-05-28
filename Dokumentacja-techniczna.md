@@ -78,6 +78,23 @@ Bezparametrowa funkcja, która korzysta z właściwości dostępnych w komponenc
 
 #### `handleDropMain`
 
+Funkcja odpowiedzialna za obsługę zdarzenia _onDrop_ dla kafelków reprezentujących litery użytkownika.
+
+#### `structuredClone`
+
+* `obj`: Obiekt referencyjny
+
+Tworzy kopię głęboką obiektu przekazanego jako parametr funkcji.
+
+### `takeDownLetters`
+
+Funkcja służy do ściągnięcia z planszy liter, które nie zostały zaakceptowane przez algorytm sprawdzający poprawność słów.
+
+### `calculateNewTurn`
+
+* `turn`: Aktualna tura
+
+Przyjmuje aktualną turę użytkownika i zmienia ją na przeciwną, uwzględniając sytuację w ramach której czas drugiego użytkownika mógł się skończyć.
 
 
 
