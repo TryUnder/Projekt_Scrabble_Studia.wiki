@@ -419,7 +419,7 @@ module.exports = router;
 
 ## usersRoutes.js
 
-Definiuje routy dla różnych żądań HTTP (np. rejestracja, logowanie, wylogowywanie, aktualizacja statystyk użytkownika) i przypisuje je do odpowiednich funkcji kontrolera.
+Definiuje routing dla różnych żądań HTTP (np. rejestracja, logowanie, wylogowywanie, aktualizacja statystyk użytkownika) i przypisuje je do odpowiednich funkcji kontrolera.
 
 ```
 const express = require('express');
