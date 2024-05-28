@@ -90,7 +90,7 @@ Funkcja służy do ściągnięcia z planszy liter, które nie zostały zaakcepto
 
 #### `calculateNewTurn`
 
-Przyjmuje aktualną turę użytkownika i zmienia ją na przeciwną, uwzględniając sytuację w ramach której czas drugiego użytkownika mógł się skończyć. Jako parametr przyjmuje aktualną turę.
+Przyjmuje aktualną turę użytkownika i zmienia ją na przeciwną, uwzględniając sytuację w ramach której czas drugiego użytkownika mógł się skończyć.
 
 #### `handlePassRound`
 
@@ -140,4 +140,106 @@ Losowo wybiera literę z dostępnych liter i dodaje ją do listy liter, które m
 
 Zarządza operacją przeciągania i upuszczania kafelków na planszy gry, dbając o to, że zmiany są odpowiednio śledzone i stany planszy są aktualizowane. 
 Jeśli pole, na które upuszczono kafelek, jest puste, kafelek jest umieszczany na tym polu. Obsługuje przenoszenie kafelka z jednej pozycji na drugą na planszy, przywracając jednocześnie poprzednie pole. Aktualizuje stan planszy i listę dostępnych liter po przeniesieniu kafelka.
+
+#### `handleDragStartMain`
+
+Funkcja odpowiedzialna za rozpoczęcie operacji przeciągania głównego kafelka na planszy gry. Przyjmuje trzy parametry:
+
+* `event` : obiekt zdarzenia przeciągania.
+* `x, y` : współrzędne pozycji kafelka na planszy.
+* `setDraggedMain` : funkcja do ustawiania stanu _draggedMain_, który przechowuje informacje o przeciąganym kafelku.
+
+### ChatBlock.jsx
+
+Komponent renderuje interfejs czatu, który zawiera historię wiadomości, pole tekstowe do wprowadzania nowych wiadomości oraz przycisk do wysyłania wiadomości. Wykorzystuje obiekt _socket.io_ do komunikacji z serwerem. Przechwytuje i wysyła wiadomości między graczami za pomocą zdarzeń `sendMessage` i `receiveMessage`. Ogólnie rzecz biorąc, jest odpowiedzialny za zapewnienie interaktywnego interfejsu i realizację komunikacji w czasie rzeczywistym między graczami podczas rozgrywki.
+
+### Header.jsx
+
+Prosty komponent, który renderuje górny pasek nagłówka strony gry.
+
+### ScoreBoard.jsx
+
+Renderuje tablicę wyników gry, czyli informacje o wynikach dla każdego gracza, wraz z dodatkowymi stylami wyróżniającymi aktualnego gracza, czyli tego, który ma obecnie turę - ruch.
+
+### ScrabbleAlgorithms.jsx
+
+#### `sendWordsToServer`
+
+Wysyła słowa przeznaczone do weryfikacji na serwer. Przyjmuje jeden parametr: tablicę słów do weryfikacji. Wykorzystuje asynchroniczne wywołanie API HTTP za pomocą biblioteki _Axios_. Wywołanie to jest opakowane w blok _try...catch_ w celu obsługi ewentualnych błędów. Jeśli zapytanie zakończy się sukcesem, funkcja zwraca dane odpowiedzi, które są wynikiem weryfikacji słów na serwerze. W przypadku wystąpienia błędu, funkcja nie zwraca żadnych danych.
+
+#### `checkNeighbourhood`
+
+Sprawdza sąsiedztwo słów na planszy gry, czy nowe słowo na planszy ma sąsiadów z już zaakceptowanymi polami (czyli słowa ułożone w innych, wcześniejszych  turach). Jako parametry przyjmuje tablicę słów, które są sprawdzane pod kątem sąsiedztwa oraz planszę, która zawieraja informacje o literach na każdym polu. Wewnątrz funkcji tworzona jest tablica _acceptedCoords_, która zawiera współrzędne pól na planszy, które są już zaakceptowane (gdzie już znajdują się litery). Dla każdego słowa z tablicy _words_, funkcja sprawdza, czy litery tego słowa sąsiadują z już zaakceptowanymi polami na planszy. Jeśli każda litera słowa ma sąsiada na planszy, zwraca _true_, w przeciwnym razie zwraca _false_. Sąsiedztwo jest wymagane, ponieważ tworzone słowa muszą przylegać do siebie.
+
+#### `validateBlankLeyyer`
+
+Służy do sprawdzania poprawności wprowadzonej wartości litery w grze, w przypadku położenia przez użytkownika Masełka (blanka) na planszy. Jako parametr przyjmuje literę poddawaną weryfikacji. Wewnątrz funkcji tworzony jest wzorzec wyrażenia regularnego, który dopuszcza tylko jedną dużą lub małą literę alfabetu polskiego (łącznie z literami z ogonkami: ĄĆĘŁŃÓŚŹŻ). Na koniec sprawdza, czy wartość litery pasuje do wzorca za pomocą metody _test()_.
+
+#### `handleBlank`
+
+Obsługuje sytuację, gdy na planszy gry położony został pusty kafelek - masełko i wymaga od użytkownika wprowadzenia odpowiedniej litery dla tego kafelka. Parametry funkcji to:
+
+* `boardData` : plansza.
+* `setBoardData` : funkcja do aktualizacji danych na planszy.
+
+Iteruje po każdym polu planszy i sprawdza, czy dane pole jest pustym kafelkiem na nie zaakceptowanym polu. Jeśli tak, prosi użytkownika o wprowadzenie litery za pomocą metody _prompt_. Wprowadzona litra jest poddawana weryfikacji za pomocą funkcji `validateBlankLetter`.  Jeśli litera spełnia wymogi, to aktualizowany jest stan planszy, przypisując wprowadzoną literę do pola pustego kafelka.
+
+#### `findWords`
+
+Funkcja analizuje planszę gry w poziomie i pionie w celu znalezienia ułożonych słów. Następnie wewnątrz funkcji tworzona jest lista ułożonych słów oraz tablica obiektów, które reprezentują ułożone słowa, zawierając współrzędne oraz litery. Jako parametry przyjmuje:
+
+* `boardData` : plansza, zawierająca informacje o literach na każdym polu planszy.
+* `isAccepted (domyślnie false)` : flaga określająca, czy funkcja ma uwzględniać tylko zaakceptowane słowa. Jeśli _true_, uwzględnia tylko słowa, które zostały już zaakceptowane.
+
+#### `mapWordsToCoords`
+
+Funkcja zwraca przekształconą tablicę obiektów, w której współrzędne x i y zostały zamienione miejscami. Przyjmuje parametr _wordObjArray_, czyli tablicę obiektów reprezentujących ułożone słowa na planszy, zapisujących ich współrzędne x i y oraz litery.
+
+#### `mapToWords`
+
+Funkcja zwraca tablicę, w której każdy element to jedno ułożone słowo na planszy, zapisane jako ciąg liter. Przyjmuje tablicę obiektów _wordObjArrayFull_, gdzie każdy obiekt reprezentuje ułożone słowo, przechowując informacje o jego literach tworzących. Następnie dla stosuje metodę _flatMap_ w celu pobrania liter z obiektów i łączy te litery w jedno słowo za pomocą metody join.
+
+#### `filterWords`
+
+Służy do filtrowania słów na podstawie ich położenia na planszy. Funkcja przyjmuje dwie tablice obiektów wordObjArray i wordObjAcceptedArray, które reprezentują ułożone słowa na planszy: wszystkie oraz te zaakceptowane (ułożone w dotychczasowej rozgrywce). Następnie przekształca je na tablice współrzędnych liter za pomocą funkcji `mapWordsToCoords`. Kolejnym krokiem jest przekształcenie tablicy _wordObjAcceptedArray_ na tablicę współrzędnych i odfiltrowanie słów, które nie zostały zaakceptowane. Wynikiem jest tablica zawierająca współrzędne liter słów, które **nie zostały zaakceptowane**.
+
+#### `calculatePoints`
+
+Służy do obliczania punktów za ułożone słowa. Przyjmuje trzy parametry:
+
+* `wordsCoordsArray` : tablica zawierająca współrzędne liter ułożonych słów. 
+* `boardData` : tablica reprezentująca stan planszy. 
+* `letterMap` : mapa liter, która przyporządkowuje punkty każdej literze. 
+
+Funkcja wykorzystuje pomocnicze funkcje `getLetterPoints` i `getLetterBonuses` do uzyskania punktów za literę oraz bonusów za pola na planszy. Zwraca obiekt zawierający sumę punktów dla wszystkich słów oraz tablicę sum punktów dla poszczególnych słów.
+
+### Tile.jsx
+
+Ten komponent reprezentuje i renderuje pojedyncze pole - kafelek na planszy gry. Każde pole może być puste lub zawierać literę, a także być przeciągalne (jeśli nie zostało jeszcze zaakceptowane na planszy).
+
+Właściwości:
+
+* `col` : obiekt reprezentujący dane o kafelku na planszy.
+* `colIndex` : indeks kolumnowy.
+* `rowIndex` : indeks wierszowy.
+* `BoardElems` : obiekt zawierający różne funkcje i stany związane z planszą gry.
+
+#### `getPolishTileClass`
+ 
+Konwertuje klasy pól na planszy na polskie nazwy (np. 'TW' na 'POTRÓJNA PREMIA SŁOWNA'). Używa klas CSS zdefiniowanych w pliku _style_main_view.module.css_ do stylizacji.
+
+### UserPanel.jsx
+
+Komponent służy do wyświetlania informacji o graczach oraz odliczania czasu gry dla każdego z nich. Dodatkowo, informuje o aktualnie aktywnym graczu poprzez zmianę koloru ikony ognia.
+
+#### `initializeTime`
+
+Inicjalizuje czas na podstawie przekazanego argumentu _time_. Funkcja używa instrukcji switch do wybrania odpowiedniej opcji. Zwraca obiekt _moment.js_ reprezentujący odpowiednią wartość czasu. Domyślnie, jeśli żadna z opcji nie pasuje, zwracany jest czas 15 minut.
+
+### WordsBlock.jsx
+
+
+
+
+
 
