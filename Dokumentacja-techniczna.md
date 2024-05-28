@@ -288,12 +288,37 @@ Jest wywoływana w momencie kliknięcia na link "Wyświetl zasady szczegółowe"
 
 ## UserProfile
 
-
+Odpowiada za wyświetlanie panelu użytkownika, umożliwiającego mu zarządzanie swoim kontem oraz rozpoczynanie nowych gier z innymi graczami, wykorzystując komunikację z serwerem za pomocą API oraz gniazdka socketowego do wymiany danych w czasie rzeczywistym.
 
 ### userProfile.jsx
 
+#### `getTokenCookie`
 
+Służy do pobierania wartości ciasteczka zawierającego token autoryzacyjny użytkownika. Nie przyjmuje żadnych parametrów, ponieważ pobiera ciasteczka bezpośrednio z przeglądarki.
 
+#### `getUserIdCookie`
+
+Służy do pobierania identyfikatora użytkownika z ciasteczka zawierającego informacje o użytkowniku. Nie przyjmuje żadnych parametrów.
+
+#### `handleLogout`
+
+Odpowiada za wylogowanie użytkownika z aplikacji poprzez wysłanie żądania wylogowania do serwera, usunięcie tokena autoryzacyjnego z przeglądarki, oraz emisję zdarzenia _userLogout_ przez socket.io.
+
+#### `handleGameStart`
+
+Jest odpowiedzialna za rozpoczęcie nowej gry. Po przechwyceniu zdarzenia przycisku sprawdza, czy wszystkie wymagane opcje (język, czas, plansza i wybrany przeciwnik) zostały wybrane. Jeśli któreś z tych pól nie zostało wybrane, wyświetla się alert. W przeciwnym razie funkcja emituje zdarzenie _gameRequest_ za pomocą socket.io, przekazując wybrane opcje gry oraz login użytkownika, który wysyła żądanie. Funkcja nie przyjmuje żadnych parametrów.
+
+#### `acceptRejectProposal`
+
+Służy do akceptacji lub odrzucenia propozycji rozpoczęcia nowej gry. Gdy zostanie wywołana, sprawdza, czy obiekt zawierający informacje o zalogowanym użytkowniku istnieje. Następnie wyświetla okno dialogowe z pytaniem, czy użytkownik chce rozpocząć grę z danym graczem. Jeśli użytkownik zaakceptuje propozycję, emituje zdarzenie _acceptedProposal_, przekazując informacje o grze. Następnie przekierowuje użytkownika na stronę gry. Funkcja przyjmuje trzy parametry: 
+
+* `receiverPlayer` : -gracz, który otrzymał propozycję gry.
+* `senderPlayer` : gracz, który wysłał propozycję gry.
+* `time` : czas trwania gry.
+
+#### `senderPlayerNavigate`
+
+Jest odpowiedzialna za przekierowanie użytkownika na stronę gry z określonymi parametrami, takimi jak gracz odbiorca (`receiverPlayer`), gracz wysyłający (`senderPlayer`), czas trwania gry (`time`) oraz login zalogowanego użytkownika (`userInfo.Login`).
 
 # ProtectedRoutes.jsx
 
@@ -307,22 +332,37 @@ Tworzy kontekst _SocketContext_. Komponent _SocketProvider_ tworzy nowe połącz
 
 ## boardController.js
 
+Definiuje funkcje obsługujące żądania klienta dotyczące weryfikacji słów oraz inicjalizacji mapy liter używanych w grze. Przed przetworzeniem żądania,  weryfikują token użytkownika. Po pomyślnym zweryfikowaniu, wykonują odpowiednie operacje i zwracają wyniki jako odpowiedzi HTTP. 
+
 #### `checkWords`
+
+Sprawdza poprawność przesłanych słów.
 
 #### `initializeLetterMap`
 
+Funkcja żądania inicjalizacji mapy liter używanej w grze.
+
 ## userController.js
 
-# Stylowanie - `css/:`
+Definiuje funkcje obsługujące operacje związane z użytkownikami w aplikacji m.in takie jak dodawanie nowego użytkownika, logowanie, wylogowywanie, pobieranie danych użytkownika, aktualizację statystyk użytkownika. 
 
+#### `addUser`
 
+#### `loginUser`
+
+#### `logoutUser`
+
+#### `getToken`
+
+#### `getUserData`
+
+#### `updateStatistics`
 
 # Modele - `models/:`
 
 # "Drogi" - `routes/:`
 
 # Serwer - `server/:`
-
 
 # `App.jsx`
 
@@ -335,13 +375,9 @@ Definiuje główną aplikację z routingiem za pomocą _react-router-dom_. Umoż
 * **LoginRegister** i **ExtendedRules** - są dostępne dla wszystkich użytkowników.
 * **App** - eksportuje główną aplikację.
 
-# `Client.js`
-
-Tworzy klienta WebSocket, który łączy się z serwerem na _http://localhost:3000_. Po nawiązaniu połączenia, wysyła przykładową wiadomość na serwer i obsługuje odpowiedzi oraz rozłączenia. Klient nasłuchuje na zdarzenia _connect_, _exampleResponse_ i _disconnect_, odpowiednio wypisując komunikaty w konsoli i reagując na zdarzenia.
-
 # `main.jsx`
 
-Tworzy korzeń aplikacji - opakowuje główny komponent **App** w _SocketProvider_ i _React.StrictMode_, a następnie renderuje całą strukturę do elementu DOM o identyfikatorze root. Dzięki temu aplikacja może korzystać z kontekstu socketów do komunikacji w czasie rzeczywistym oraz czerpać korzyści z dodatkowych ostrzeżeń i sprawdzeń w trybie rozwojowym.
+Tworzy korzeń aplikacji - opakowuje główny komponent **App** w _SocketProvider_ i _React.StrictMode_, a następnie renderuje całą strukturę do elementu DOM o identyfikatorze root. Dzięki temu aplikacja może korzystać z kontekstu socketów do komunikacji w czasie rzeczywistym.
 
 # `VerifyToken.js`
 
