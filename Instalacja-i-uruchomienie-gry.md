@@ -3,7 +3,7 @@ Pomimo tego, że projekt Liternik zakłada możliwość uczestnictwa w grze w ra
 # Potrzebne narzędzia
 * [_MariaDB Server_](https://mariadb.org/download/?t=mariadb&p=mariadb&r=11.3.2&os=windows&cpu=x86_64&pkg=msi&mirror=bme) - Serwer bazodanowy.
 * _HeidiSQL_ - Klient do obsługi bazy danych. Docelowo instalowany wraz z MariaDB Server.
-* [_Node_](https://nodejs.org/en/download/prebuilt-installer) - Środowisko uruchomieniowe dla aplikacji.
+* [_Node_](https://nodejs.org/en/download/prebuilt-installer) - Środowisko uruchomieniowe JavaScript dla projektu Liternik.
 * _Npm_ - Menadżer pakietów dla aplikacji - docelowo instalowany wraz z Node.
 
 # Proces instalacji
@@ -39,6 +39,10 @@ Pomimo tego, że projekt Liternik zakłada możliwość uczestnictwa w grze w ra
 
 ![123321](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/86545780/c3c482ad-1a87-4da6-a0e3-f8fb58aafff6)
 
-* Jeżeli udało nam się utworzyć pustą bazę danych, przechodzimy do konsoli `Powershell` i importujemy do nowo utworzonej bazy, strukturę tabel wraz z INSERTAMI.
+* Jeżeli udało nam się utworzyć pustą bazę danych, przechodzimy do konsoli `cmd` i importujemy do nowo utworzonej bazy, strukturę tabel wraz z INSERTAMI.
 * Aby tego dokonać, należy zlokalizować backup bazy danych w projekcie `/src/utils/`, a następnie przekopiować go do łatwo dostępnego miejsca na dysku.
-* Następnie należy wykonać polecenie `mysql -u root -p projekt_scrabble < "C:\Users\Hubert\Desktop\scrabble_db.sql"`(dostosowując ściężkę do `scrabble_db.sql`, które wczyta nam strukturę tabel i dane do bazy danych.
+* Następnie należy wykonać polecenie `mysql -u root -p projekt_scrabble < "C:\Users\Hubert\Desktop\scrabble_db.sql"`(dostosowując ściężkę do `scrabble_db.sql`), które wczyta nam strukturę tabel i dane do bazy danych.
+
+![db_info](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/86545780/6be6634b-6a9f-4f3c-a1fd-2dcf31290002)
+
+* Jeżeli `SELECT` zwrócił dane z tabeli, to znaczy że proces importowania danych zakończył się sukcesem.
