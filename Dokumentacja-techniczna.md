@@ -30,7 +30,7 @@ Projekt jest podzielony na kilka głównych katalogów, z których każdy pełni
 
 ## Board
 
-Komponent odpowiadający za obsługę planszy. Znajdują się w nim m. in. funkcje odpowiedzialne za aktualizację punktów, wymianę liter, obsługę przeciągania liter na planszę. Jest to jeden z ważniejszych komponentów projektu.
+Komponent odpowiadający za obsługę oraz renderowanie: kafelków, planszy oraz litery umiejscowione pod planszą. Znajdują się w nim m. in. funkcje odpowiedzialne za aktualizację punktów, wymianę liter, obsługę przeciągania liter na planszę. Jest to jeden z ważniejszych komponentów projektu.
 
 ### Board.jsx
 
@@ -73,6 +73,11 @@ Funkcja pomocnicza używana w celu zapisywania poprzednich ruchów na planszy, c
 Ustawia punkty zdarzeń podczas przeciągania. Jako parametr przyjmuje event. Jeśli element docelowy zdarzenia przynależy do klasy _words-block_, ustawia go jako przeciągany - **dragged**.
 
 #### `renderBoardTiles`
+
+Bezparametrowa funkcja, która korzysta z właściwości dostępnych w komponencie Board. Używana do wygenerowania listy liter, które gracz może przeciągnąć i upuścić na planszę. Każda litera jest reprezentowana przez osobny komponent `WordBlockLetters`.
+
+#### `handleDropMain`
+
 
 
 
