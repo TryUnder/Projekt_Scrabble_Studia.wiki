@@ -82,21 +82,62 @@ Funkcja odpowiedzialna za obsługę zdarzenia _onDrop_ dla kafelków reprezentuj
 
 #### `structuredClone`
 
-* `obj`: Obiekt referencyjny
+Tworzy kopię głęboką obiektu przekazanego jako parametr funkcji. Jako parametr przyjmuje obiekt referencyjny.
 
-Tworzy kopię głęboką obiektu przekazanego jako parametr funkcji.
+#### `takeDownLetters`
 
-### `takeDownLetters`
+Funkcja służy do ściągnięcia z planszy liter, które nie zostały zaakceptowane przez algorytm sprawdzający poprawność słów, czyli przetwarza współrzędne słów na planszy, usuwa niezaakceptowane litery z planszy i przywraca poprzednie elementy w ich miejsce (kafelki na przykład z premią punktową), jednocześnie aktualizując stany aplikacji.
 
-Funkcja służy do ściągnięcia z planszy liter, które nie zostały zaakceptowane przez algorytm sprawdzający poprawność słów.
+#### `calculateNewTurn`
 
-### `calculateNewTurn`
+Przyjmuje aktualną turę użytkownika i zmienia ją na przeciwną, uwzględniając sytuację w ramach której czas drugiego użytkownika mógł się skończyć. Jako parametr przyjmuje aktualną turę.
 
-* `turn`: Aktualna tura
+#### `handlePassRound`
 
-Przyjmuje aktualną turę użytkownika i zmienia ją na przeciwną, uwzględniając sytuację w ramach której czas drugiego użytkownika mógł się skończyć.
+Obsługuje zdarzenie związane z pominięciem kolejki w grze. Przyjmuje ona jeden parametr event, który jest obiektem zdarzenia.
 
+#### `checkWords`
 
+Weryfikuje poprawność ułożonych słów na planszy, aktualizuje stan gry i komunikację z serwerem oraz obsługuje różne warunki i błędy. Przyjmuje jeden parametr event, który jest obiektem zdarzenia (kliknięcie odpowiedniego przycisku). Funkcja sprawdza:
 
+* czy nie zaszły zmiany na planszy,
+* czy jest teraz tura aktualnego gracza,
+* czy czas gracza nie skończył się.
 
+Jeśli wszystkie warunki są spełnione, funkcja przetwarza planszę za pomocą `handleBlank`, która obsługuje Masełko. Następnie znajduje słowa na planszy, wywołując `findWords`, która zwraca tablicę słów oraz tablicę obiektów słów. Warunkiem koniecznym do wykonania następnych kroków funkcji jest sprawdzenie, czy centralne pole planszy (7,7) jest zaakceptowane - czy słowo przechodzi przez środek planszy, co jest wymagane wobec pierwszego utworzonego słowa. Jeśli nie, sprawdza, czy nowe słowa są połączone z już istniejącymi słowami za pomocą `checkNeighbourhood`, co oznacza, że mamy do czynienia z kolejnymi dokładanymi na planszę słowami. Jeśli słowa są poprawnie połączone, funkcja ponownie znajduje słowa na planszy, aby odnaleźć te słowa, które zostały ułożone w danej turze (nie interesują nas poprzednie, które znajdują się już na planszy). Następnie obliczane są punkty za powstałe w wyniku dołożenia liter słowa za pomocą `calculatePoints`, co zwraca sumę punktów za słowa (_wordsSum_) oraz sumę punktów za litery (`wordSum`). Przefiltrowane słowa są wysyłane do serwera za pomocą sendWordsToServer w celu weryfikacja ich istnienia w bazie danych słów dopuszczalnych. Jeśli się w niej znajdują, to:
+
+* Następuje aktualizacja właściwości _isAccepted_ dla słów za pomocą `updateAcceptedProperty`,
+* aktualizacja punktów gracza za pomocą `updatePoints`,
+* wysyła żądanie przyznania nowych liter za pomocą `emitNewLettersRequest`,
+* wyznacza nową turę za pomocą `calculateNewTurn` i aktualizuje stan gry, wysyłając dane z planszy za pomocą socketu.
+
+W przeciwnym wypadku, funkcja usuwa litery z planszy za pomocą `takeDownLetters`, wyznacza nową turę za pomocą `calculateNewTurn`, aktualizuje stan gry oraz wysyła informację o nowej turze.
+
+### BoardUtils.jsx
+
+#### `getTileClass`
+
+Zwraca odpowiednią klasę CSS w zależności od typu pola przekazanego jako parametr type. Dzięki temu jest realizowane dynamiczne przypisywanie klasy CSS do różnych typów pól na planszy w grze.
+
+#### `initializeLetterMap`
+
+Tworzy i zwraca mapę liter z ich ilościami i punktami, która jest używana w grze do zarządzania literami oraz obliczania punktów. Funkcja nie przyjmuje żadnych parametrów.
+
+#### `initializeBoardData`
+
+Tworzy początkowy układ danych planszy, który określa właściwości każdego pola na planszy, takie jak pozycja, typ pola, klasa CSS, litera, gracz i stan akceptacji. Funkcja ta nie przyjmuje żadnych parametrów i zwraca dwuwymiarową tablicę obiektów reprezentujących pola na planszy.
+
+#### `initializeBlockLetters`
+
+Losowo wybiera literę z dostępnych liter i dodaje ją do listy liter, które mogą być użyte w grze np. do przyznania danemu graczowi. Aktualizuje również mapę liter, zmniejszając licznik dostępnych liter dla wybranej litery. Funkcja przyjmuje cztery parametry:
+
+* `wordBlockLetters` : tablica liter, które mogą być używane w grze.
+* `letterMap` : mapa liter z ich ilościami i punktami.
+* `setWordBlockLetters` : funkcja do ustawiania nowej wartości dla _wordBlockLetters_(litery przyznane użytkownikowi).
+* `setLetterMap` : funkcja do ustawiania nowej wartości dla _letterMap_.
+
+#### `handleDrop`
+
+Zarządza operacją przeciągania i upuszczania kafelków na planszy gry, dbając o to, że zmiany są odpowiednio śledzone i stany planszy są aktualizowane. 
+Jeśli pole, na które upuszczono kafelek, jest puste, kafelek jest umieszczany na tym polu. Obsługuje przenoszenie kafelka z jednej pozycji na drugą na planszy, przywracając jednocześnie poprzednie pole. Aktualizuje stan planszy i listę dostępnych liter po przeniesieniu kafelka.
 
