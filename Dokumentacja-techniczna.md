@@ -173,7 +173,7 @@ Wysyła słowa przeznaczone do weryfikacji na serwer. Przyjmuje jeden parametr: 
 
 Sprawdza sąsiedztwo słów na planszy gry, czy nowe słowo na planszy ma sąsiadów z już zaakceptowanymi polami (czyli słowa ułożone w innych, wcześniejszych  turach). Jako parametry przyjmuje tablicę słów, które są sprawdzane pod kątem sąsiedztwa oraz planszę, która zawieraja informacje o literach na każdym polu. Wewnątrz funkcji tworzona jest tablica _acceptedCoords_, która zawiera współrzędne pól na planszy, które są już zaakceptowane (gdzie już znajdują się litery). Dla każdego słowa z tablicy _words_, funkcja sprawdza, czy litery tego słowa sąsiadują z już zaakceptowanymi polami na planszy. Jeśli każda litera słowa ma sąsiada na planszy, zwraca _true_, w przeciwnym razie zwraca _false_. Sąsiedztwo jest wymagane, ponieważ tworzone słowa muszą przylegać do siebie.
 
-#### `validateBlankLeyyer`
+#### `validateBlankLetter`
 
 Służy do sprawdzania poprawności wprowadzonej wartości litery w grze, w przypadku położenia przez użytkownika Masełka (blanka) na planszy. Jako parametr przyjmuje literę poddawaną weryfikacji. Wewnątrz funkcji tworzony jest wzorzec wyrażenia regularnego, który dopuszcza tylko jedną dużą lub małą literę alfabetu polskiego (łącznie z literami z ogonkami: ĄĆĘŁŃÓŚŹŻ). Na koniec sprawdza, czy wartość litery pasuje do wzorca za pomocą metody _test()_.
 
