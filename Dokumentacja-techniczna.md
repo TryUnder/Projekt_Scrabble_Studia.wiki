@@ -348,21 +348,243 @@ Definiuje funkcje obsługujące operacje związane z użytkownikami w aplikacji 
 
 #### `addUser`
 
+Obsługuje żądanie dodania nowego użytkownika do bazy danych. Przyjmuje parametry __req__ i __res__, które są obiektami żądania i odpowiedzi HTTP. Wewnątrz funkcji pobiera dane logowania i hasło z ciała żądania, następnie wywołuje metodę __addUser__ z modelu użytkownika w celu dodania użytkownika do bazy danych.
+
 #### `loginUser`
+
+Obsługuje żądanie logowania użytkownika. Wewnątrz funkcji pobiera dane logowania i hasło z __req.body__, następnie wywołuje metodę __loginUser__ z modelu użytkownika w celu weryfikacji danych logowania. Jeśli uwierzytelnienie powiedzie się, ustawia ciasteczka zawierające token użytkownika i identyfikator, emituje zdarzenie do serwera informujące o zalogowaniu użytkownika, a następnie przekierowuje na stronę profilu.
 
 #### `logoutUser`
 
+Obsługuje żądanie wylogowania użytkownika. Wewnątrz funkcji weryfikuje token. Jeśli token jest prawidłowy, usuwa ciasteczka.
+
 #### `getToken`
+
+Obsługuje żądanie weryfikacji tokenu uwierzytelniającego.
 
 #### `getUserData`
 
+Obsługuje żądanie pobrania danych użytkownika. Jeśli token, uprzednio poddany procesowi uwierzytelniania, jest prawidłowy, to pobiera identyfikator użytkownika z parametru żądania, następnie pobiera dane użytkownika z bazy danych za pomocą funkcji __getUserDataFromDB__ z modułu User. 
+
 #### `updateStatistics`
+
+Obsługuje żądanie aktualizacji statystyk gracza. Jeśli token jest prawidłowy, funkcja pobiera nazwę gracza oraz informacje o meczu. Następnie, wywołuje funkcję __updateStatistics__ z modułu User, aby zaktualizować statystyki gracza.
 
 # Modele - `models/:`
 
+## boardModel.js
+
+#### `verifyWords`
+
+Służy do weryfikacji czy podane słowa istnieją w bazie danych. Jako parametr przyjmuje tablicę słów. Wewnątrz funkcji, dla każdego słowa z tablicy, wykonywane jest zapytanie do bazy danych w celu sprawdzenia, czy istnieje w tabeli **slownikpl**. Wyniki zapytań są uzyskiwane przy użyciu metody Promise.all() i na ich podstawie określane jest czy wszystkie słowa z tablicy istnieją w bazie danych. Następnie, funkcja zwraca wartość logiczną (true lub false) w zależności od wyniku weryfikacji.
+
+#### `initializeLetterMap`
+
+Służy do inicjalizacji mapy liter używanych w grze. Nie przyjmuje żadnych parametrów. Tworzy mapę, gdzie kluczem jest litera, a wartością jest obiekt zawierający liczbę wystąpień danej litery oraz ilość punktów, jakie można uzyskać za tę literę w grze.
+
+## userModel.js
+
+#### `addUser`
+
+Dodaje użytkownika do bazy danych. Przyjmuje dwa parametry: login i hasło. Następnie haszuje podane hasło przy użyciu algorytmu bcrypt, aby zapewnić bezpieczeństwo danych przechowywanych w bazie. Sprawdza, czy podany login już istnieje w bazie danych. Jeśli login istnieje, funkcja zwraca null, w przeciwnym razie dodaje nowego użytkownika do bazy danych.
+
+#### `loginUser`
+
+Obsługuje proces logowania użytkownika. Przyjmuje dwa parametry: login i hasło w formie tekstu. Następnie weryfikuje podane dane logowania poprzez porównanie hasła zapisanego w bazie danych z podanym hasłem, korzystając z funkcji bcrypt.compare(). Jeśli dane logowania są poprawne, generuje JWT token zawierający informacje o zalogowanym użytkowniku
+
+#### `getUserDataFromDB`
+
+Pobiera dane użytkownika z bazy danych na podstawie podanego identyfikatora. Wykonuje zapytanie SQL, aby pobrać m. in nazwę użytkownika, datę utworzenia konta, liczbę rozegranych partii, itd.
+
+#### `updateStatistics`
+
+Aktualizuje statystyki gracza w bazie danych na podstawie podanego loginu gracza oraz informacji o meczu. W zależności od wartości infoMatch (czy gracz wygrał, przegrał czy zremisował), funkcja aktualizuje odpowiednie pola w tabeli użytkowników. Na przykład, jeśli infoMatch jest "win", to funkcja zwiększa liczbę rozegranych partii oraz liczbę wygranych gier dla gracza o podanym loginie.
+
 # "Drogi" - `routes/:`
 
+## boardRoutes.js
+
+Definiuje punkty końcowe dla inicjalizacji mapy liter i sprawdzania słów w grze. 
+
+```
+const express = require('express');
+const router = express.Router();
+const boardController = require('../controllers/boardController')
+
+router.post('/initializeLetterMap', boardController.initializeLetterMap)
+router.post('/checkWords', boardController.checkWords)
+
+module.exports = router;
+```
+
+## usersRoutes.js
+
+Definiuje routy dla różnych żądań HTTP (np. rejestracja, logowanie, wylogowywanie, aktualizacja statystyk użytkownika) i przypisuje je do odpowiednich funkcji kontrolera.
+
+```
+const express = require('express');
+const router = express.Router();
+const usersController = require('../controllers/userController.js')
+
+router.post('/register', usersController.addUser)
+router.post('/login', usersController.loginUser)
+router.post('/logout', usersController.logoutUser)
+router.post('/updateStatistics', usersController.updateStatistics)
+router.get('/verifyToken', usersController.getToken)
+router.get('/getUserData', usersController.getUserData)
+
+
+module.exports = router;
+```
+
 # Serwer - `server/:`
+
+## index.js
+
+Definiuje routing dla endpointów zdefiniowanych w plikach usersRoutes.js i boardRoutes.js pod prefiksem '/api'.
+
+## webSocketService.js
+
+#### `initializeLetterMap`
+
+Inicjalizuje mapę liter, która zawiera informacje o dostępnych literach, gdzie kluczami są litery, a wartościami są obiekty zawierające liczbę wystąpień litery i punkty za tę literę w grze. 
+
+#### `initializeWebSocket`
+
+Funkcja odpowiadająca za obsługę połączeń WebSocket. Funkcja otrzymuje jako argument obiekt serwera server, na którym ma być uruchomiony WebSocket. Następnie tworzy instancję Socket.IO i nasłuchuje zdarzenia connection, które jest wyzwalane, gdy klient nawiąże połączenie z serwerem.
+
+1. Po nawiązaniu połączenia z serwerem WebSocket, klient otrzymuje listę zalogowanych użytkowników, aby mógł zobaczyć, kto inny jest obecnie online.
+```
+socket.emit('loggedInUsers', Array.from(userSockets.keys()))
+```
+
+2. Obsługuje zdarzenie logowania użytkownika przez socket, dodając nazwę użytkownika i jego identyfikator sesji do mapy userSockets.
+
+```
+socket.on('userLogin', (userLogin) => {
+            userSockets.set(userLogin, socket.id)
+            io.emit('loggedInUsers', Array.from(userSockets.keys()))
+         })
+```
+
+3. Obsługuje zdarzenie wylogowania użytkownika, usuwając nazwę użytkownika z mapy, a następnie emituje zaktualizowaną listę zalogowanych użytkowników do wszystkich klientów.
+
+```
+socket.on('userLogout', (userLogin) => {
+            if (userSockets.has(userLogin)) {
+                userSockets.delete(userLogin)
+            }
+            io.emit('loggedInUsers', Array.from(userSockets.keys()))
+        })
+```
+
+4. Obsługuje żądanie gry wysłane przez użytkownika. Jeśli odbiorca jest obecnie zalogowany, wysyła do niego zgłoszenie za pomocą socketu w celu zaakceptowania gry, zawierające język, czas i planszę.
+```
+socket.on('gameRequest', ({ language, time, board, receiverPlayer, senderPlayer }) => {
+            if (userSockets.has(receiverPlayer)) {
+                io.to(userSockets.get(receiverPlayer)).emit('gameAccept', { language, time, board, receiverPlayer, senderPlayer })
+            }
+        })
+```
+
+5. Obsługuje akceptację propozycji gry przez odbiorcę.
+```
+socket.on('acceptedProposal', ({ receiverPlayer, senderPlayer, time }) => {
+            if (userSockets.has(senderPlayer)) {
+                io.emit('senderPlayerNavigate', { receiverPlayer, senderPlayer, time })
+                gameStateManager.setPlayer1(senderPlayer)
+                gameStateManager.setPlayer2(receiverPlayer)
+            }
+        })
+```
+
+6. Obsługuje inicjalizację liter. Dla określonego gracza, tworzy wyznaczoną liczbę liter zgodnie z wartością __numberLetterToFetch__. Jeśli jest możliwe pobranie litery z mapy liter, dodaje ją do tablicy liter gracza. Na koniec, emituje sygnał, przekazujący graczowi tablicę jego liter.
+```
+socket.on('initializePlayerLetters', (playerLogin, numberLetterToFetch) => {
+            let letter = null
+            for (let i = 0; i < numberLetterToFetch; i++) {        
+                letter = gameStateManager.initializeLetter()
+
+                if (letter !== null) {
+                    playerArrayLetters.push(letter)
+                } else {
+                    console.log("pusty letter map")
+                    const letterMapSize = gameStateManager.getAvailableLetters().length
+                    io.emit('emptyLetterMap', { letterMapSize })
+                    break;
+                }
+
+            }
+            
+            if (letter !== null) {
+                const map = gameStateManager.letterMap
+                const letterMapJSON = JSON.stringify(map)
+
+                io.emit('getPlayerLetters', { playerLogin, playerArrayLetters })
+                
+            }
+
+            playerArrayLetters = []
+        })
+```
+
+7. Zwiększa licznik wystąpień liter w mapie liter gry na podstawie tablicy liter.
+```
+socket.on('increaseLetterCount', (arrayBcgCopy) => {
+            for (let i = 0; i < arrayBcgCopy.length; i++) {
+                const count = gameStateManager.letterMap.get(arrayBcgCopy[i]).count
+                if (count >= 0) {
+                    gameStateManager.letterMap.get(arrayBcgCopy[i]).count += 1
+                }
+            }
+        })
+```
+8. Odbiera dane dot. planszy i aktualnego ruchu gracza przesłane przez klienta, przypisuje je do odpowiednich zmiennych, a następnie emituje te dane do wszystkich klientów.
+```
+socket.on('boardSend', ({boardData, newTurn}) => {
+            boardDataToSend = boardData
+            newTurn = newTurn
+            io.emit('boardReceive', { boardDataToSend, newTurn })
+        })
+```
+
+9. Nasłuchuje zdarzenia, które zawiera informację o nowym ruchu gracza.
+```
+socket.on('emitNewTurn', newTurn => {
+            io.emit('receiveNewTurn', newTurn)
+        })
+```
+
+10. Nasłuchuje zdarzeń, które zawierają kopię punktów graczy i  emituje te punkty do wszystkich klientów.
+```
+socket.on('punktyPierwszego', (firstUserPointsCopy) => {
+            io.emit('otrzymanePunktyPierwszego', firstUserPointsCopy)
+        })
+
+        socket.on('punktyDrugiego', (secondUserPointsCopy) => {
+            io.emit('otrzymanePunktyDrugiego', secondUserPointsCopy)
+        })
+```
+
+11. Nasłuchuje zdarzenia, które zawiera wiadomość i login gracza i tworzy nowy obiekt wiadomości zawierający nadawcę, tekst wiadomości i datę. 
+```
+socket.on('sendMessage', ({message, playerLogin}) => {
+            const newMessage = {
+                sender: playerLogin, 
+                text: message,
+                date: new Date().toLocaleString()
+            };
+            socket.broadcast.emit('receiveMessage', newMessage); 
+            socket.emit('receiveMessage', { ...newMessage, playerLogin }); 
+        });
+```
+
+12. Nasłuchuje zdarzenia, które zawiera informację o graczu, którego czas się skończył. Następnie emituje to zdarzenie do wszystkich klientów.
+```
+socket.on('timeEnded', ({ player }) => {
+            io.emit('timeEndedClient', { player })
+        })
+```
 
 # `App.jsx`
 
