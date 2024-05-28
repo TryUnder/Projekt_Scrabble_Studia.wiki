@@ -10,20 +10,6 @@ Główne funkcjonalności obejmują:
 5. Rozwinięty system punktacji.
 6. Leaderboard, czyli tablicę wyników, na której można zobaczyć swoje wyniki.
 
-# Instalacja aplikacji
-
-* Przed rozpoczęciem korzystania z aplikacji należy upewnić się, że na komputerze zainstalowany jest Node.js. W przypadku jego braku - należy go pobrać.
-
-* Następnie, można pobrać projekt _Liternik_ jako plik ZIP i rozpakować go.
-
-* Po pobraniu projektu, należy otworzyć wybrane środowisko programistyczne i uruchomić terminal. W terminalu należy wykonać polecenie `npm install`, które zainstaluje wszystkie wymagane biblioteki oraz inne zależności potrzebne do poprawnego działania aplikacji.
-
-* Zainstalować HeidiSQL w celu konfiguracji i zarządzania bazą danych.
-
-* Uruchomić skrypt.
-
-
-
 # Przewodnik po Literniku - krok po kroku
 
 Poniżej przedstawiona została instrukcja, która pomoże Ci rozpocząć grę, zapoznać się z jej funkcjonalnością oraz ją wykorzystać.
