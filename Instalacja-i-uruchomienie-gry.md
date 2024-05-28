@@ -1,4 +1,4 @@
-Pomimo tego, że projekt Liternik zakłada możliwość uczestnictwa w grze w ramach różnych lokalizacji fizycznych użytkowników, to na potrzeby prezentacji finalnej projektu i zaliczenia przedmiotu, powstała poniższa instrukcja przedstawiająca sposób instalacji i konfiguracji projektu na pojedynczym urządzeniu docelowym w ramach testowania projektu na docelowym urządzeniu z systemem operacyjnym Windows.
+Pomimo tego, że projekt Liternik zakłada możliwość uczestnictwa w grze w ramach różnych lokalizacji fizycznych użytkowników, to na potrzeby prezentacji finalnej projektu i zaliczenia przedmiotu, powstała poniższa instrukcja przedstawiająca sposób instalacji i konfiguracji projektu na pojedynczym urządzeniu docelowym w ramach testowania projektu na systemie operacyjnym Windows.
 
 # Potrzebne narzędzia
 * [_MariaDB Server_](https://mariadb.org/download/?t=mariadb&p=mariadb&r=11.3.2&os=windows&cpu=x86_64&pkg=msi&mirror=bme) - Serwer bazodanowy.
@@ -39,4 +39,6 @@ Pomimo tego, że projekt Liternik zakłada możliwość uczestnictwa w grze w ra
 
 ![123321](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/86545780/c3c482ad-1a87-4da6-a0e3-f8fb58aafff6)
 
-* Jeżeli udało nam się utworzyć pustą bazę danych
+* Jeżeli udało nam się utworzyć pustą bazę danych, przechodzimy do konsoli `Powershell` i importujemy do nowo utworzonej bazy, strukturę tabel wraz z INSERTAMI.
+* Aby tego dokonać, należy zlokalizować backup bazy danych w projekcie `/src/utils/`, a następnie przekopiować go do łatwo dostępnego miejsca na dysku.
+* Następnie należy wykonać polecenie `mysql -u root -p projekt_scrabble < "C:\Users\Hubert\Desktop\scrabble_db.sql"`(dostosowując ściężkę do `scrabble_db.sql`, które wczyta nam strukturę tabel i dane do bazy danych.
