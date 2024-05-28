@@ -8,4 +8,14 @@ Pomimo tego, że projekt Liternik zakłada możliwość uczestnictwa w grze w ra
 
 # Proces instalacji
 ## Instalacja Node
+* Pobieramy _Node_ z linka powyżej.
 
+![node](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/86545780/6dac59d8-58ba-4c66-a0f8-75920e58c102)
+* Przechodzimy przez proces instalacji. Zostawiamy zaznaczone opcje jak na zdjęciu powyżej. Instalator automatycznie doda zależności środowiskowe i zainstaluje _NPM_.
+
+## Instalacja MariaDB Server
+* Pobieramy Serwer bazodanowy z linka powyżej.
+
+![123](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/86545780/308ea838-8142-4f85-a35e-92a48c19f014)
+
+* Przechodzimy przez proces instalacji, uwzględniając dokładnie takie same parametry jak na zdjęciach powyżej.
