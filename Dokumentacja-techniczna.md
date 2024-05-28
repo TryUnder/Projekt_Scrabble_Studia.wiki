@@ -30,7 +30,7 @@ Projekt jest podzielony na kilka głównych katalogów, z których każdy pełni
 
 ## Board
 
-Komponent odpowiadający za obsługę oraz renderowanie: kafelków, planszy oraz litery umiejscowione pod planszą. Znajdują się w nim m. in. funkcje odpowiedzialne za aktualizację punktów, wymianę liter, obsługę przeciągania liter na planszę. Jest to jeden z ważniejszych komponentów projektu.
+Komponent odpowiadający za obsługę oraz renderowanie: kafelków, planszy oraz liter umiejscowionych pod planszą. Znajdują się w nim m. in. funkcje odpowiedzialne za aktualizację punktów, wymianę liter, obsługę przeciągania liter na planszę. Jest to jeden z ważniejszych komponentów projektu.
 
 ### Board.jsx
 
