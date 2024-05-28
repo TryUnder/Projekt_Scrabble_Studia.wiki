@@ -115,6 +115,8 @@ W przeciwnym wypadku, funkcja usuwa litery z planszy za pomocą `takeDownLetters
 
 ### BoardUtils.jsx
 
+Zajmuje się obsługą logiki gry planszowej, szczególnie związanej z zarządzaniem planszą, literami i mechaniką przeciągania oraz upuszczania kafelków. Całość tych funkcji pozwala na dynamiczne zarządzanie stanem gry planszowej, obsługując zarówno inicjalizację, jak i interakcje użytkownika w trakcie gry.
+
 #### `getTileClass`
 
 Zwraca odpowiednią klasę CSS w zależności od typu pola przekazanego jako parametr type. Dzięki temu jest realizowane dynamiczne przypisywanie klasy CSS do różnych typów pól na planszy w grze.
@@ -238,8 +240,109 @@ Inicjalizuje czas na podstawie przekazanego argumentu _time_. Funkcja używa ins
 
 ### WordsBlock.jsx
 
+Odpowiada za wyświetlanie liter gracza oraz obsługę podstawowych interakcji z nimi, takich jak przeciąganie, upuszczanie i klikanie.
+
+#### `handleLetterChange`
+
+Zajmuje się zmianą koloru tła elementu div po jego kliknięciu. Jest to prosty mechanizm, który zmienia kolor tła pomiędzy zielonym a żółtym.
+
+## LoginRegister
+
+Komponent ten zawiera kod realizujący obsługę widoków poświęconych logowaniu i rejestracji użytkowników oraz zasad szczegółowych gry.
+
+### ExtendedRules.jsx
+
+Tworzy komponent o nazwie ViewRules, który wyświetla zasady gry Liternik. Komponent zawiera szczegółowe informacje na temat gry, w tym jej cel, podstawowe zasady, sposoby tworzenia słów, punktację oraz zakończenie gry. Wewnątrz znajduje się kilka sekcji, które są odpowiednio sformatowane i zawierają nagłówki, aby ułatwić nawigację. Zasady gry zostały także wzbogacone o obrazy ilustrujące różne sytuacje na planszy, co pomaga lepiej je zrozumieć. 
+
+### LoginRegister.jsx
+
+Realizuje funkcjonalność obsługi logowania i rejestracji użytkowników, przy użyciu komunikacji z backendem za pomocą zapytań HTTP. Dodatkowo, zapewnia wyświetlanie podstawowych, skróconych zasad gry dla użytkowników na panelu logowania/rejestracji.
+
+#### `handleChange`
+
+Aktualizuje stan danych formularza w odpowiedzi na zmiany wprowadzane przez użytkownika w jego polach. Przyjmuje parametr event, który jest przekazywany do funkcji automatycznie przy wywołaniu w momencie zmiany wartości w polu formularza.
+
+#### `validateLogin`
+
+Służy do sprawdzania poprawności formatu wprowadzonej nazwy użytkownika (loginu) - czy jest zgodny z określonymi kryteriami, a mianowicie czy składa się z co najmniej 6 znaków alfanumerycznych. Nie przyjmuje ona żadnych parametrów.
+
+#### `validatePassword`
+
+Służy do sprawdzania poprawności formatu wprowadzonego hasła użytkownika. Podobnie jak funkcja `validateLogin`, nie przyjmuje ona żadnych parametrów. Zaproponowane przez użytkownika hasło musi składać się z co najmniej 6 znaków, zawierać co najmniej jedną małą literę, jedną wielką literę, jedną cyfrę oraz jeden znak specjalny.
+
+#### `handleRegisterSubmit`
+
+Funkcja odpowiedzialna za obsługę logiki rejestracji użytkownika po kliknięciu przycisku "Zarejestruj" w formularzu rejestracji. Najpierw sprawdza poprawność wprowadzonego loginu i hasła. Jeśli dane są poprawne, próbuje wysłać je do serwera poprzez zapytanie HTTP POST. Po pomyślnym zarejestrowaniu użytkownika, czyszczone są pola formularza, a w przypadku błędu wyświetlany jest komunikat o niepowodzeniu.
+
+#### `handleLoginSubmit`
+
+Funkcja ta zajmuje się obsługą procesu logowania użytkownika. Po kliknięciu przycisku "Zaloguj się" w formularzu logowania, funkcja próbuje wysłać dane logowania do serwera. Jeśli dane są poprawne i logowanie przebiega pomyślnie, użytkownik zostaje przekierowany na stronę profilu.
+
+#### `changeLoginState`
+
+Umożliwia dynamiczną zmianę widoku między formularzem rejestracji a formularzem logowania, w zależności od aktualnego stanu strony.
+
+#### `handleDisplayRules`
+
+Jest wywoływana w momencie kliknięcia na link "Wyświetl zasady szczegółowe". Jej działanie polega na przekierowaniu użytkownika na stronę zawierającą szczegółowe zasady gry.
+
+## UserProfile
+
+
+
+### userProfile.jsx
 
 
 
 
+# ProtectedRoutes.jsx
 
+Definiuje komponent, który sprawdza ważność _tokena_ uwierzytelniającego i na tej podstawie albo renderuje chronione trasy, albo przekierowuje użytkownika do strony logowania.
+
+# SocketProvider.jsx
+
+Tworzy kontekst _SocketContext_. Komponent _SocketProvider_ tworzy nowe połączenie _socket.io_, jeśli nie istnieje jeszcze aktywne połączenie, a następnie udostępnia ten obiekt socket.io za pomocą utworzonego wcześniej kontekstu.
+
+# Kontrolery - `controllers/:`
+
+## boardController.js
+
+#### `checkWords`
+
+#### `initializeLetterMap`
+
+## userController.js
+
+# Stylowanie - `css/:`
+
+
+
+# Modele - `models/:`
+
+# "Drogi" - `routes/:`
+
+# Serwer - `server/:`
+
+
+# `App.jsx`
+
+Definiuje główną aplikację z routingiem za pomocą _react-router-dom_. Umożliwia nawigację między różnymi stronami aplikacji, w tym chronionymi trasami, które wymagają uwierzytelnienia.
+
+* **BrowserRouter** - zarządza routowaniem.
+* **Routes** - definiuje różne ścieżki URL.
+* **ProtectedRoutes** - zabezpiecza dostęp do niektórych tras.
+* **MainGamePage** - renderuje główną stronę gry z komponentami Header, Board i ChatBlock.
+* **LoginRegister** i **ExtendedRules** - są dostępne dla wszystkich użytkowników.
+* **App** - eksportuje główną aplikację.
+
+# `Client.js`
+
+Tworzy klienta WebSocket, który łączy się z serwerem na _http://localhost:3000_. Po nawiązaniu połączenia, wysyła przykładową wiadomość na serwer i obsługuje odpowiedzi oraz rozłączenia. Klient nasłuchuje na zdarzenia _connect_, _exampleResponse_ i _disconnect_, odpowiednio wypisując komunikaty w konsoli i reagując na zdarzenia.
+
+# `main.jsx`
+
+Tworzy korzeń aplikacji - opakowuje główny komponent **App** w _SocketProvider_ i _React.StrictMode_, a następnie renderuje całą strukturę do elementu DOM o identyfikatorze root. Dzięki temu aplikacja może korzystać z kontekstu socketów do komunikacji w czasie rzeczywistym oraz czerpać korzyści z dodatkowych ostrzeżeń i sprawdzeń w trybie rozwojowym.
+
+# `VerifyToken.js`
+
+Funkcja `verifyToken` sprawdza, czy w ciasteczkach znajduje się ważny _token_ JWT. Jeśli _token_ jest prawidłowy, przypisuje dekodowane dane do _req.user_ i przechodzi do następnego middleware. Jeśli _token_ jest nieprawidłowy, zwraca błąd 401 z odpowiednim komunikatem.
