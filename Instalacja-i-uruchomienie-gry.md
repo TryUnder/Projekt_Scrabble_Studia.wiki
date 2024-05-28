@@ -46,3 +46,26 @@ Pomimo tego, że projekt Liternik zakłada możliwość uczestnictwa w grze w ra
 ![db_info](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/86545780/6be6634b-6a9f-4f3c-a1fd-2dcf31290002)
 
 * Jeżeli `SELECT` zwrócił dane z tabeli, to znaczy że proces importowania danych zakończył się sukcesem.
+
+## Instalacja zależności dla Liternika
+
+Jeżeli wcześniejsze kroki zakończyły się sukcesem, można przejść do instalacji zależności, które wykorzystuje liternik, a następnie uruchomić aplikację.
+
+* Przechodzimy do głównego katalogu projektu, a następnie z jego perspektywy uruchamiamy terminal.
+* Instalujemy zależności wykorzystywane w projekcie przy pomocy polecenia `npm install`.
+
+![npm_install](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/86545780/54b26b50-09db-4858-9266-cebd717a2288)
+
+* Wykonujemy polecenie `npm run build` w celu wygenerowania kodu JavaScript'owego i styli wykorzystywanych przez aplikację.
+
+![npm_run_build](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/86545780/34e8779c-cf5b-484a-b01d-2d57f3d932bd)
+
+## Uruchomienie Liternika
+
+* W celu uruchomienia liternika, z perspektywy głównego katalogu projektu, włączamy serwer wykorzystywany przez aplikację, wykonując polecenie w Powershell/cmd: `node ./src/server/index.js`.
+
+
+![uruchomiono_aplikacje](https://github.com/TryUnder/Projekt_Scrabble_Studia/assets/86545780/a9ac0967-9507-404c-b31c-9b02b2c97c45)
+
+* Zostajemy poinformowani, że aplikacja działa pod adresem `http://localhost:3000`. 
+* Przechodzimy do okna przeglądarki, wpisujemy jako adres w.w adres, po czym klikamy enter.
