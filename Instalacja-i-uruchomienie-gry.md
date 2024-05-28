@@ -69,3 +69,18 @@ Jeżeli wcześniejsze kroki zakończyły się sukcesem, można przejść do inst
 
 * Zostajemy poinformowani, że aplikacja działa pod adresem `http://localhost:3000`. 
 * Przechodzimy do okna przeglądarki, wpisujemy jako adres w.w adres, po czym klikamy enter.
+* Tak uruchomiona aplikacji jest już gotowa do użycia.
+
+## Testowanie aplikacji
+
+* Serwer bazodanowy zawiera w sobie tabelę ze słowami, która przeszukiwana jest w celu odnalezienia słów ułożonych przez użytkowników.
+* Istnieje osobna tabela związana z użytkownikami, do której dodają się poszczególni użytkownicy po pomyślnym przeprowadzeniu procesu rejestracji w serwisie.
+* W celu przetestowania aplikacji należy zarejestrować się w serwisie dwoma użytkownikami, a następnie zalogować. Wówczas zostaniemy przeniesieni do widoku `user-profile` w ramach którego wyświetleni zostaną wszyscy zalogowani gracze. Z perspektywy tego widoku, użytkownik będzie miał możliwość wysłania innemu użytkownikowi zaproszenia do gry. Gdy odbiorca potwierdzi chęć rozegrania potyczki, obaj użytkownicy zostaną przeniesieni do widoku `game`, gdzie zostanie przeprowadzony mecz. 
+* Do serwisu można zalogować się dwoma predefiniowanymi, wcześniej zarejestrowanymi użytkownikami w bazie danych.
+ 1. _test_
+ login:`test`
+ hasło:`test`
+
+ 2. _hubert_
+ login:`hubert`
+ hasło:`hubert`
