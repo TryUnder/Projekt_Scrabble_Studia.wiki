@@ -64,5 +64,4 @@ Masełko położone na którymkolwiek polu premiowym, zostaje wliczone w punktac
 
 # Zakończenie gry
 
-Koniec gry następuje gdy wszystkie litery zostaną wykorzystane, jednocześnie jeden z graczy musi pozbyć się wszystkich liter Opuszczenie przez wszystkich graczy dwóch kolejek z rzędu, kończy grę niezależnie od tego, jak wiele liter pozostało. Wynik końcowy każdego z graczy może zostać dodatkowo zmodyfikowany. Jeśli jeden z graczy wykorzystał wszystkie litery, a drugiemu pozostało ich kilka, to pierwszemu zostaje przydzielona dodatkowo równowartość punktów liter pozostałych drugiemu graczowi, któremu zostaje odjęta taka sama liczba punktów.
-
+Koniec gry następuje gdy wszystkie litery z puli zostaną wykorzystane albo upłynie czas przeznaczony dla obu graczy. 
